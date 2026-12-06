@@ -1,5 +1,7 @@
 import pygame
 import turtle
+import random
+import math
 
 
 def main():
