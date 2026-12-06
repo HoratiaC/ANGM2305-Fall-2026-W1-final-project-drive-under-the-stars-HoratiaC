@@ -1,4 +1,5 @@
 import pygame
+import turtle
 
 
 def main():
@@ -11,7 +12,8 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
-        screen.fill('Blue')
+        screen.fill('Dark Blue')
+        pygame.display.flip()
     pygame.quit()
 
 
