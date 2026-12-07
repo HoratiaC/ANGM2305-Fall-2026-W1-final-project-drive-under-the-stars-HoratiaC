@@ -68,3 +68,6 @@ def draw_sky():
         if star[1] > HEIGHT:
             star[1] = 0
             star[0] = random.randint(0, WIDTH)
+
+        pygame.draw.circle(screen, 'Yellow', (650, 100), 45)
+        pygame.draw.circle(screen, 'Dark Blue', (670, 80), 40)
