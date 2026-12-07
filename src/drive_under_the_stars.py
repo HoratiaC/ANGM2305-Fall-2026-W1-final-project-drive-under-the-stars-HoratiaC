@@ -97,4 +97,20 @@ def draw_road():
 
         road_line_y += 5
 
-    
+
+def draw_car(x,y):
+
+    RED = (220, 20, 40)
+    WINDOW_COLOR = (100, 200, 230)
+    YELLOW = (255, 240, 150)
+
+    # Car Body
+    pygame.draw.rect(screen, RED, (x, y, car_width, car_height), border_radius=12)
+
+    # Windows
+    pygame.draw.rect(screen, WINDOW_COLOR, (x + 12, y + 15, 46, 30), border_radius=5)
+    pygame.draw.rect(screen, WINDOW_COLOR, (x + 12, y + 65, 46, 25), border_radius=5)
+
+    # Headlights
+    pygame.draw.circle(screen, YELLOW, (x + 12, y + 5), 6)
+    pygame.draw.circle(screen, YELLOW, (x + 58, y + 5), 6)
