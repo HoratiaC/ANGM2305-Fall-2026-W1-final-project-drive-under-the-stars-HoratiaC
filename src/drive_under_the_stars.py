@@ -9,9 +9,8 @@ import random
 def main():
     pygame.init()
     pygame.display.set_caption("Drive Under the Stars")
-    resolution = (800, 600)
-    screen = pygame.display.set_mode(resolution)
-    screen.fill('Dark Blue')
+    screen = pygame.display.set_mode((800, 600))
+    screen.fill('Black')
 
     for _ in range(100):
         x = random.randint(0, 800)
