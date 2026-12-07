@@ -64,6 +64,13 @@ for i in range(100):
 
     stars.append([x, y, size])
 
+car_x = 365
+car_y = 450
+
+car_width = 70
+car_height = 120
+car_speed = 6
+
 
 
 def draw_sky():
@@ -132,5 +139,21 @@ def draw_car(x,y):
     pygame.draw.rect(screen, (10, 10, 10), (x + 67, y + 20, 10, 25))
     pygame.draw.rect(screen, (10, 10, 10), (x - 7, y + 85, 10, 25))
     pygame.draw.rect(screen, (10, 10, 10), (x + 67, y + 85, 10, 25))
+
+
+def move_car():
+
+    global car_x
+
+    keys = pygame.key.get_pressed()
+
+    if keys[pygame.K_LEFT]:
+        car_x -= car_speed
+
+    if keys[pygame.K_RIGHT]:
+        car_x += car_speed
+
+    # Keep car inside screen
+    car_x = max(207, min(523, car_x))
 
 
