@@ -11,11 +11,7 @@ def main():
     pygame.display.set_caption("Drive Under the Stars")
     screen = pygame.display.set_mode((800, 600))
     screen.fill('Black')
-
-    for _ in range(100):
-        x = random.randint(0, 800)
-        y = random.randint(0, 600)
-        pygame.draw.circle(screen, (128, 0, 148), (x, y), 2)
+    clock = pygame.time.Clock()
     
     running = True
     while running:
