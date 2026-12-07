@@ -129,3 +129,8 @@ def draw_car(x,y):
 
     # Wheels
     pygame.draw.rect(screen, (10, 10, 10), (x - 7, y + 20, 10, 25))
+    pygame.draw.rect(screen, (10, 10, 10), (x + 67, y + 20, 10, 25))
+    pygame.draw.rect(screen, (10, 10, 10), (x - 7, y + 85, 10, 25))
+    pygame.draw.rect(screen, (10, 10, 10), (x + 67, y + 85, 10, 25))
+
+
