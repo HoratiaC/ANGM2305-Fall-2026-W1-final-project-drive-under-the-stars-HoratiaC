@@ -1,7 +1,6 @@
 import pygame
 import turtle
 import random
-import math
 
 
 def main():
@@ -17,6 +16,8 @@ def main():
                 running = False
 
         screen.fill('Dark Blue')
+        surf = pygame.Surface((30, 40))
+        screen.blit(surf)
         pygame.display.flip()
     pygame.quit()
 
