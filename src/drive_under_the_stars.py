@@ -69,9 +69,9 @@ def draw_sky():
         pygame.draw.circle(screen, WHITE, (star[0], star[1]), star[2])
         star[1] += 1
 
-        if star[1] > HEIGHT:
+        if star[1] > 600:
             star[1] = 0
-            star[0] = random.randint(0, WIDTH)
+            star[0] = random.randint(0, 800)
 
         pygame.draw.circle(screen, YELLOW, (650, 100), 45)
         pygame.draw.circle(screen, DARK_BLUE, (670, 80), 40)
@@ -80,7 +80,21 @@ def draw_sky():
 def draw_road():
 
     ROAD_COLOR = (40, 40, 45)
+    WHITE = (255, 255, 255)
 
     global road_line_y
 
-    pygame.draw.rect(screen, ROAD_COLOR, )
+    # Road
+    pygame.draw.rect(screen, ROAD_COLOR, (200, 0, 400, 600))
+
+    # Road Borders
+    pygame.draw.line(screen, WHITE, (200, 0), (200, 600), 5)
+    pygame.draw.line(screen, WHITE, (600, 0), (600, 600), 5)
+
+    # Moving road markings
+    for y in range(-50, 600, 100):
+        pygame.draw.rect(screen, WHITE, (395, (y + road_line_y) % 600, 10, 50))
+
+        road_line_y += 5
+
+    
