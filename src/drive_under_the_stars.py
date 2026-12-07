@@ -59,15 +59,28 @@ if __name__ == "__main__":
 
 def draw_sky():
 
-    screen.fill('Dark Blue')
+    DARK_BLUE = (5, 5, 35)
+    YELLOW = (255, 240, 150)
+    WHITE = (255, 255, 255)
+
+    screen.fill(DARK_BLUE)
 
     for star in stars:
-        pygame.draw.circle(screen, 'White', (star[0], star[1]), star[2])
+        pygame.draw.circle(screen, WHITE, (star[0], star[1]), star[2])
         star[1] += 1
 
         if star[1] > HEIGHT:
             star[1] = 0
             star[0] = random.randint(0, WIDTH)
 
-        pygame.draw.circle(screen, 'Yellow', (650, 100), 45)
-        pygame.draw.circle(screen, 'Dark Blue', (670, 80), 40)
+        pygame.draw.circle(screen, YELLOW, (650, 100), 45)
+        pygame.draw.circle(screen, DARK_BLUE, (670, 80), 40)
+
+
+def draw_road():
+
+    ROAD_COLOR = (40, 40, 45)
+
+    global road_line_y
+
+    pygame.draw.rect(screen, ROAD_COLOR, )
