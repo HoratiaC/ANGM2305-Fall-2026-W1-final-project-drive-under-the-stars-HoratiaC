@@ -35,26 +35,35 @@ for i in range(100):
 """
 
 
-def main():
-    pygame.init()
-    pygame.display.set_caption("Drive Under the Stars")
-    screen = pygame.display.set_mode((800, 600))
-    clock = pygame.time.Clock()
+
+pygame.init()
+
+
+pygame.display.set_caption("Drive Under the Stars")
+screen = pygame.display.set_mode((800, 600))
+clock = pygame.time.Clock()
 
     
     
-    running = True
-    while running:
+running = True
+while running:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
 
         pygame.display.flip()
-    pygame.quit()
+pygame.quit()
 
 
-if __name__ == "__main__":
-    main()
+stars = []
+
+for i in range(100):
+    x = random.randint(0, 800)
+    y = random.randint(0, 600)
+    size = random.randint(1, 3)
+
+    stars.append([x, y, size])
+
 
 
 def draw_sky():
@@ -104,6 +113,9 @@ def draw_car(x,y):
     WINDOW_COLOR = (100, 200, 230)
     YELLOW = (255, 240, 150)
 
+    car_width = 70
+    car_height = 120
+
     # Car Body
     pygame.draw.rect(screen, RED, (x, y, car_width, car_height), border_radius=12)
 
@@ -114,3 +126,6 @@ def draw_car(x,y):
     # Headlights
     pygame.draw.circle(screen, YELLOW, (x + 12, y + 5), 6)
     pygame.draw.circle(screen, YELLOW, (x + 58, y + 5), 6)
+
+    # Wheels
+    pygame.draw.rect(screen, (10, 10, 10), (x - 7, y + 20, 10, 25))
