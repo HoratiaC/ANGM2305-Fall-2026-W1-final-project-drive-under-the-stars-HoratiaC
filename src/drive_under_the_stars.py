@@ -39,7 +39,6 @@ def main():
     pygame.init()
     pygame.display.set_caption("Drive Under the Stars")
     screen = pygame.display.set_mode((800, 600))
-    screen.fill('Black')
     clock = pygame.time.Clock()
 
     
@@ -58,4 +57,14 @@ if __name__ == "__main__":
     main()
 
 
-    
+def draw_sky():
+
+    screen.fill('Dark Blue')
+
+    for star in stars:
+        pygame.draw.circle(screen, 'White', (star[0], star[1]), star[2])
+        star[1] += 1
+
+        if star[1] > HEIGHT:
+            star[1] = 0
+            star[0] = random.randint(0, WIDTH)
