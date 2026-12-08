@@ -1,6 +1,10 @@
 import pygame
-import turtle
 import random
+
+
+pygame.init()
+screen = pygame.display.set_mode((800, 600))
+pygame.display.set_caption("Drive Under the Stars")
 
 
 """
@@ -12,7 +16,8 @@ Red = (220, 20, 40)
 Road_Color = (40, 40, 45)
 Window_Color = (100, 200, 230)
 
-#Car Variables:
+"""
+#Car Variables
 car_x = 365
 car_y = 450
 
@@ -20,57 +25,16 @@ car_width = 70
 car_height = 120
 car_speed = 6
 
-#Background Variables:
+#Background Variables
 road_line_y = 0
-
-stars = []
-
-for i in range(100):
-    x = random.radint(0, 800)
-    y = random.randint(0, 600)
-    size = random.randint(1, 3)
-
-    stars.append([x, y, size])
-
-"""
-
-
-
-pygame.init()
-
-
-pygame.display.set_caption("Drive Under the Stars")
-screen = pygame.display.set_mode((800, 600))
-clock = pygame.time.Clock()
-
-    
-    
-running = True
-while running:
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                running = False
-
-        pygame.display.flip()
-pygame.quit()
-
-
 stars = []
 
 for i in range(100):
     x = random.randint(0, 800)
     y = random.randint(0, 600)
     size = random.randint(1, 3)
-
     stars.append([x, y, size])
-
-car_x = 365
-car_y = 450
-
-car_width = 70
-car_height = 120
-car_speed = 6
-
+    
 
 
 def draw_sky():
@@ -78,8 +42,6 @@ def draw_sky():
     DARK_BLUE = (5, 5, 35)
     YELLOW = (255, 240, 150)
     WHITE = (255, 255, 255)
-
-    screen.fill(DARK_BLUE)
 
     for star in stars:
         pygame.draw.circle(screen, WHITE, (star[0], star[1]), star[2])
@@ -111,10 +73,10 @@ def draw_road():
     for y in range(-50, 600, 100):
         pygame.draw.rect(screen, WHITE, (395, (y + road_line_y) % 600, 10, 50))
 
-        road_line_y += 5
+    road_line_y += 5
 
 
-def draw_car(x,y):
+def draw_car(x, y):
 
     RED = (220, 20, 40)
     WINDOW_COLOR = (100, 200, 230)
@@ -157,3 +119,30 @@ def move_car():
     car_x = max(207, min(523, car_x))
 
 
+
+
+def main():
+    clock = pygame.time.Clock()
+    DARK_BLUE = pygame.Color(5, 5, 35)
+
+    running = True
+    while running:
+        
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+
+        screen.fill(DARK_BLUE)
+
+        move_car()
+        draw_sky()
+        draw_road()
+        draw_car(car_x, car_y)
+        
+        pygame.display.update()
+        clock.tick(60)
+    
+    pygame.quit()
+
+if __name__ == "__main__":
+    main()
